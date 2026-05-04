@@ -1,5 +1,7 @@
 # alpenland-observability-db
 
+[![ci](https://github.com/Limewood-Innovations/alpenland-observability-db/actions/workflows/ci.yml/badge.svg)](https://github.com/Limewood-Innovations/alpenland-observability-db/actions/workflows/ci.yml)
+
 Database tier of the [[Alpenland — Observability Concept]] cold path.
 
 Owns the **`observability` SQL schema** in `datapool01` (MSSQL) and provides
