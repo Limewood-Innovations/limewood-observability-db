@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alpenland-observability-db"
+version = "0.1.0"
+description = "MSSQL schema + repository for the Alpenland observability stack."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Alpenland", email = "it@alpenland.local" }]
+keywords = ["alpenland", "observability", "monitoring", "mssql"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "sqlalchemy>=2.0",
+]
+
+[project.optional-dependencies]
+mssql = ["pyodbc>=5"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Limewood-Innovations/alpenland-observability-db"
+Issues = "https://github.com/Limewood-Innovations/alpenland-observability-db/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alpenland_observability_db"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"src/alpenland_observability_db/migrations" = "alpenland_observability_db/migrations"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
