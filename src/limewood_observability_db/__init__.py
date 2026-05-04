@@ -1,4 +1,4 @@
-"""alpenland-observability-db — DB tier of the Alpenland observability stack."""
+"""limewood-observability-db — DB tier of the Alpenland observability stack."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .repository import (
 from .schema import build_metadata
 
 try:
-    __version__ = _v("alpenland-observability-db")
+    __version__ = _v("limewood-observability-db")
 except PackageNotFoundError:  # pragma: no cover
     __version__ = "0.0.0+local"
 

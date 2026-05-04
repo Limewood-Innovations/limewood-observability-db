@@ -1,20 +1,20 @@
-# alpenland-observability-db
+# limewood-observability-db
 
-[![ci](https://github.com/Limewood-Innovations/alpenland-observability-db/actions/workflows/ci.yml/badge.svg)](https://github.com/Limewood-Innovations/alpenland-observability-db/actions/workflows/ci.yml)
+[![ci](https://github.com/Limewood-Innovations/limewood-observability-db/actions/workflows/ci.yml/badge.svg)](https://github.com/Limewood-Innovations/limewood-observability-db/actions/workflows/ci.yml)
 
 Database tier of the [[Alpenland — Observability Concept]] cold path.
 
 Owns the **`observability` SQL schema** in `datapool01` (MSSQL) and provides
 typed Python repositories for inserting/querying it.
 
-> Consumed by the [`alpenland-observability`](https://github.com/Limewood-Innovations/alpenland-observability)
+> Consumed by the [`limewood-observability`](https://github.com/Limewood-Innovations/limewood-observability)
 > Python library and (later) by PowerBI reports + the anomaly detection
 > Function. Every Alpenland tool that runs more than once a day should
 > end up writing into this schema.
 
 ## Schema
 
-Three tables (DDL in `src/alpenland_observability_db/migrations/`):
+Three tables (DDL in `src/limewood_observability_db/migrations/`):
 
 | Table | Purpose | One row per |
 |-------|---------|-------------|
@@ -30,16 +30,16 @@ Full schema reference: see [[Alpenland — Observability Concept]] §4.
 
 ```bash
 # Tools that write to MSSQL pin the mssql extra:
-pip install "alpenland-observability-db[mssql] @ git+https://github.com/Limewood-Innovations/alpenland-observability-db@v0.1.0"
+pip install "limewood-observability-db[mssql] @ git+https://github.com/Limewood-Innovations/limewood-observability-db@v0.1.0"
 ```
 
 ## Usage
 
 Construct the connector once, then hand the repository instances to the
-`alpenland-observability` library's SQL exporter (or use them directly):
+`limewood-observability` library's SQL exporter (or use them directly):
 
 ```python
-from alpenland_observability_db import ObservabilityConnector
+from limewood_observability_db import ObservabilityConnector
 
 conn = ObservabilityConnector.from_odbc(
     odbc_connect=os.environ["DATABASE_URI"],   # the same URI doc_search already uses

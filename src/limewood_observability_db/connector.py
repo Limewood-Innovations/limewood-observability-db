@@ -1,4 +1,4 @@
-"""Engine-factory + entry-point class for the alpenland-observability DB tier.
+"""Engine-factory + entry-point class for the limewood-observability DB tier.
 
 This module owns *all* knowledge of "where do we connect to" and "how do we
 build the schema". Everything else (repositories) takes a
@@ -67,9 +67,51 @@ class ObservabilityConnector:
         schema: str | None = "observability",
         echo: bool = False,
     ) -> "ObservabilityConnector":
-        """Build from the same ODBC connect string the rest of doc_search uses."""
+        """Build from an MSSQL ODBC connect string (legacy on-prem deployments)."""
         url = f"mssql+pyodbc:///?odbc_connect={odbc_connect}"
         engine = create_engine(url, echo=echo, future=True)
+        return cls(engine, schema)
+
+    @classmethod
+    def from_postgres(
+        cls,
+        *,
+        host: str,
+        database: str = "observability",
+        user: str,
+        password: str | None = None,
+        port: int = 5432,
+        sslmode: str = "require",
+        schema: str | None = "observability",
+        echo: bool = False,
+        pool_pre_ping: bool = True,
+    ) -> "ObservabilityConnector":
+        """Build for Azure Database for PostgreSQL Flexible Server.
+
+        Args:
+            host: e.g. ``alpenland-obs-prod-pg.postgres.database.azure.com``.
+            database: Database name (default ``observability`` — created by Bicep).
+            user: SQL login (e.g. ``observability_writer``) or AAD principal name.
+            password: Password (omit if using AAD token via psycopg env vars).
+            port: TCP port (default 5432).
+            sslmode: Default ``require`` (Azure mandates TLS).
+            schema: Default ``observability``.
+            echo: Echo SQL statements (debug).
+            pool_pre_ping: Healthcheck connections before reuse (recommended for
+                Azure where idle connections are dropped after ~30min).
+        """
+        from urllib.parse import quote_plus
+
+        creds = quote_plus(user)
+        if password:
+            creds = f"{creds}:{quote_plus(password)}"
+        url = f"postgresql+psycopg://{creds}@{host}:{port}/{database}?sslmode={sslmode}"
+        engine = create_engine(
+            url,
+            echo=echo,
+            future=True,
+            pool_pre_ping=pool_pre_ping,
+        )
         return cls(engine, schema)
 
     @classmethod
@@ -95,7 +137,7 @@ class ObservabilityConnector:
             self._ensure_schema(conn)
             self.metadata.create_all(conn, checkfirst=True)
         _LOGGER.info(
-            "alpenland-observability-db: ensured schema=%s on %s",
+            "limewood-observability-db: ensured schema=%s on %s",
             self.metadata.schema,
             self.engine.url.drivername,
         )

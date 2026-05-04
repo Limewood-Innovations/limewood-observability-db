@@ -3,7 +3,7 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "alpenland-observability-db"
+name = "limewood-observability-db"
 version = "0.1.0"
 description = "MSSQL schema + repository for the Alpenland observability stack."
 readme = "README.md"
@@ -23,8 +23,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Postgres (production target — Azure Database for PostgreSQL Flexible Server).
+postgres = ["psycopg[binary]>=3.1"]
+# MSSQL (legacy / on-prem datapool01 deployments).
 mssql = ["pyodbc>=5"]
 dev = [
+    "psycopg[binary]>=3.1",
     "pytest>=8",
     "pytest-asyncio>=0.23",
     "ruff>=0.4",
@@ -32,14 +36,14 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Limewood-Innovations/alpenland-observability-db"
-Issues = "https://github.com/Limewood-Innovations/alpenland-observability-db/issues"
+Homepage = "https://github.com/Limewood-Innovations/limewood-observability-db"
+Issues = "https://github.com/Limewood-Innovations/limewood-observability-db/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/alpenland_observability_db"]
+packages = ["src/limewood_observability_db"]
 
 [tool.hatch.build.targets.wheel.shared-data]
-"src/alpenland_observability_db/migrations" = "alpenland_observability_db/migrations"
+"src/limewood_observability_db/migrations" = "limewood_observability_db/migrations"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

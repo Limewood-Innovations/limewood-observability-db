@@ -1,4 +1,4 @@
--- alpenland-observability-db — initial schema (T-SQL / MSSQL flavour).
+-- limewood-observability-db — initial schema (T-SQL / MSSQL flavour).
 --
 -- Idempotent: run as part of `ObservabilityConnector.run_migrations()` or
 -- apply manually via sqlcmd. Re-running on an existing schema is a no-op.

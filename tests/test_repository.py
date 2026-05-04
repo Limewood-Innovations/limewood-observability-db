@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 import pytest
 from sqlalchemy import select
 
-from alpenland_observability_db import (
+from limewood_observability_db import (
     ExternalCallRecord,
     MetricSample,
     ObservabilityConnector,
